@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SimpleEx sidebar</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="sidepanel-header">
+      <div class="brand-lockup">
+        <span class="brand-mark">✦</span>
+        <div>
+          <h1>SimpleEx</h1>
+          <p>English teacher in context</p>
+        </div>
+      </div>
+      <a id="open-bookmarks" class="header-link" href="bookmarks.html">Bookmarks</a>
+    </header>
+
+    <main class="sidepanel-main">
+      <div class="section-label">Current selection</div>
+      <section id="empty-state" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h2>Highlight something to begin.</h2>
+        <p>Select a word, phrase, or sentence on the active tab, then tap SimpleEx.</p>
+      </section>
+
+      <section id="result-card" class="result-card" hidden>
+        <div id="selected-text" class="selected-text"></div>
+        <div class="source-row">
+          <span id="source-title" class="source-title"></span>
+          <a id="source-link" class="source-link" href="#" target="_blank" rel="noreferrer">Open page ↗</a>
+        </div>
+        <div id="loading-state" class="loading-state" hidden>
+          <span class="spinner"></span>
+          <span>Reading the sentence…</span>
+        </div>
+        <div id="error-state" class="error-state" hidden>
+          <p id="error-message"></p>
+          <button id="open-settings" class="dark-button" type="button">Open settings</button>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <footer class="sidepanel-footer">
+      <span id="meta" class="meta">Ready when you are</span>
+      <div class="footer-actions">
+        <button id="save-bookmark" class="bookmark-button" type="button" hidden>Bookmark</button>
+        <button id="copy-result" class="copy-button" type="button" hidden>Copy</button>
+      </div>
+    </footer>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

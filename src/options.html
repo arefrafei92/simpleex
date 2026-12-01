@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SimpleEx settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="SimpleEx settings">
+          <span class="brand-mark">✦</span>
+          <span>SimpleEx</span>
+        </a>
+        <span class="topbar-note">AI language helper</span>
+      </header>
+
+      <main id="top" class="settings-layout">
+        <section class="intro">
+          <p class="eyebrow">Your personal language workspace</p>
+          <h1>Make every sentence easier to understand.</h1>
+          <p class="intro-copy">Highlight text on any webpage and SimpleEx will act like an English teacher: clear English guidance, natural phrases, grammar, and an optional one-line meaning in your language.</p>
+          <div class="how-it-works">
+            <div class="step"><span>01</span><p>Choose the language you want to learn in.</p></div>
+            <div class="step"><span>02</span><p>Select only the study sections you need.</p></div>
+            <div class="step"><span>03</span><p>Choose a sidebar or popover, save a provider key, then highlight text.</p></div>
+          </div>
+        </section>
+
+        <form id="settings-form" class="settings-form">
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">01 · Learning preference</p>
+                <h2>What should SimpleEx explain in?</h2>
+              </div>
+            </div>
+            <label class="field-label" for="language">Response language</label>
+            <select id="language" class="field-control"></select>
+              <p class="field-help">Only the optional one-line meaning uses this language. English definitions, explanations, examples, and grammar notes stay in English.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">02 · Result layout</p>
+                <h2>Where should explanations open?</h2>
+              </div>
+            </div>
+            <div class="display-mode-grid" role="radiogroup" aria-label="Result layout">
+              <label class="display-mode-card">
+                <input type="radio" name="display-mode" value="sidebar">
+                <span class="display-mode-content">
+                  <span class="display-mode-name">Browser sidebar</span>
+                  <span class="display-mode-description">Keep the study card beside the webpage and revisit the current result.</span>
+                </span>
+              </label>
+              <label class="display-mode-card">
+                <input type="radio" name="display-mode" value="popup">
+                <span class="display-mode-content">
+                  <span class="display-mode-name">Popover</span>
+                  <span class="display-mode-description">Open the study card next to the highlighted text.</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">03 · Study sections</p>
+                <h2>Choose what appears in the result</h2>
+              </div>
+              <span class="count-pill" id="feature-count">5 enabled</span>
+            </div>
+            <p class="field-help feature-help">Check only the sections you want. Unchecked sections are left out of the result.</p>
+            <div id="feature-list" class="feature-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">04 · AI provider</p>
+                <h2>Connect the model you want to use</h2>
+              </div>
+            </div>
+
+            <div class="provider-grid" role="radiogroup" aria-label="AI provider">
+              <label class="provider-card">
+                <input type="radio" name="provider" value="openai">
+                <span class="provider-card-content">
+                  <span class="provider-name">OpenAI</span>
+                  <span class="provider-description">Use an OpenAI API key and model.</span>
+                </span>
+              </label>
+              <label class="provider-card">
+                <input type="radio" name="provider" value="bedrock">
+                <span class="provider-card-content">
+                  <span class="provider-name">Amazon Bedrock</span>
+                  <span class="provider-description">Use AWS access keys or a Bedrock bearer API key.</span>
+                </span>
+              </label>
+              <label class="provider-card">
+                <input type="radio" name="provider" value="gemini">
+                <span class="provider-card-content">
+                  <span class="provider-name">Google Gemini</span>
+                  <span class="provider-description">Use a Gemini API key from Google AI Studio.</span>
+                </span>
+              </label>
+              <label class="provider-card">
+                <input type="radio" name="provider" value="openrouter">
+                <span class="provider-card-content">
+                  <span class="provider-name">OpenRouter</span>
+                  <span class="provider-description">Choose from free or paid models through one API.</span>
+                </span>
+              </label>
+            </div>
+
+            <div id="openai-fields" class="provider-fields">
+              <label class="field-label" for="openai-api-key">OpenAI API key</label>
+              <input id="openai-api-key" class="field-control" type="password" autocomplete="off" placeholder="sk-…">
+              <label class="field-label" for="openai-model">OpenAI model</label>
+              <input id="openai-model" class="field-control" type="text" spellcheck="false" placeholder="gpt-4o-mini">
+              <p class="field-help">Use an API key from the OpenAI API platform. ChatGPT subscriptions and API billing are separate.</p>
+            </div>
+
+            <div id="gemini-fields" class="provider-fields" hidden>
+              <label class="field-label" for="gemini-api-key">Gemini API key</label>
+              <input id="gemini-api-key" class="field-control" type="password" autocomplete="off" placeholder="AIza…">
+              <label class="field-label" for="gemini-model">Gemini model</label>
+              <select id="gemini-model" class="field-control"></select>
+              <div id="gemini-custom-model-fields" hidden>
+                <label class="field-label" for="gemini-custom-model">Custom model ID</label>
+                <input id="gemini-custom-model" class="field-control" type="text" spellcheck="false" placeholder="gemini-model-name">
+              </div>
+              <p class="field-help">Create a key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>. The Flash-Lite model is a good fast, low-cost choice.</p>
+            </div>
+
+            <div id="openrouter-fields" class="provider-fields" hidden>
+              <label class="field-label" for="openrouter-api-key">OpenRouter API key</label>
+              <input id="openrouter-api-key" class="field-control" type="password" autocomplete="off" placeholder="sk-or-v1-…">
+              <label class="field-label" for="openrouter-model">OpenRouter model</label>
+              <select id="openrouter-model" class="field-control"></select>
+              <div id="openrouter-custom-model-fields" hidden>
+                <label class="field-label" for="openrouter-custom-model">Custom model ID</label>
+                <input id="openrouter-custom-model" class="field-control" type="text" spellcheck="false" placeholder="provider/model:free">
+              </div>
+              <p class="field-help">“Free Models Router” automatically selects an available free model. Use a custom model ID when you want a specific OpenRouter model.</p>
+            </div>
+
+            <div id="bedrock-fields" class="provider-fields" hidden>
+              <label class="field-label">Bedrock authentication</label>
+              <div class="credential-mode-grid" role="radiogroup" aria-label="Bedrock authentication method">
+                <label class="credential-mode-card">
+                  <input type="radio" name="bedrock-auth" value="aws-credentials">
+                  <span class="credential-mode-content">
+                    <span class="credential-mode-name">AWS access keys</span>
+                    <span class="credential-mode-description">Access Key ID + Secret Access Key</span>
+                  </span>
+                </label>
+                <label class="credential-mode-card">
+                  <input type="radio" name="bedrock-auth" value="api-key">
+                  <span class="credential-mode-content">
+                    <span class="credential-mode-name">Bedrock API key</span>
+                    <span class="credential-mode-description">Bearer token generated in Bedrock</span>
+                  </span>
+                </label>
+              </div>
+
+              <div id="aws-credentials-fields">
+                <label class="field-label" for="bedrock-access-key-id">AWS Access Key ID</label>
+                <input id="bedrock-access-key-id" class="field-control" type="text" autocomplete="off" spellcheck="false" placeholder="AKIA…">
+                <label class="field-label" for="bedrock-secret-access-key">AWS Secret Access Key</label>
+                <input id="bedrock-secret-access-key" class="field-control" type="password" autocomplete="off" spellcheck="false" placeholder="Secret access key">
+                <label class="field-label" for="bedrock-session-token">AWS Session Token <span class="optional-label">optional</span></label>
+                <input id="bedrock-session-token" class="field-control" type="password" autocomplete="off" spellcheck="false" placeholder="Only needed for temporary credentials">
+              </div>
+
+              <div id="bedrock-api-key-fields" hidden>
+                <label class="field-label" for="bedrock-api-key">Amazon Bedrock API key</label>
+                <input id="bedrock-api-key" class="field-control" type="password" autocomplete="off" placeholder="Bearer API key">
+              </div>
+
+              <div class="two-column-fields">
+                <div>
+                  <label class="field-label" for="bedrock-region">AWS Region</label>
+                  <input id="bedrock-region" class="field-control" type="text" spellcheck="false" placeholder="us-east-1">
+                </div>
+                <div>
+                  <label class="field-label" for="bedrock-model">Bedrock model ID</label>
+                  <input id="bedrock-model" class="field-control" type="text" spellcheck="false" placeholder="us.anthropic.claude-sonnet-4-6">
+                </div>
+              </div>
+              <p class="field-help">For AWS access keys, SimpleEx signs each request with SigV4. Model access must be enabled for the AWS account and region.</p>
+            </div>
+
+            <div class="security-note">
+              <span class="security-icon">⌁</span>
+              <p>Your key is stored in Chrome local storage and sent directly to the provider from this extension. Never share the extension folder with your key saved inside it.</p>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <button class="save-button" type="submit">Save settings</button>
+          </div>
+        </form>
+      </main>
+
+      <footer class="footer">
+        <span>SimpleEx 0.3.4</span>
+        <span>Highlight text · tap SimpleEx · learn in context</span>
+      </footer>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "simpleex-chrome-extension",
+  "private": true,
+  "version": "0.3.4",
+  "type": "module",
+  "description": "SimpleEx AI language helper Chrome extension",
+  "scripts": {
+    "test": "node tests/validate.mjs"
+  }
+}

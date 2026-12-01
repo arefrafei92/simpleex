@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SimpleEx bookmarks</title>
+    <link rel="stylesheet" href="bookmarks.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="bookmarks.html">
+          <span class="brand-mark">✦</span>
+          <span>SimpleEx</span>
+        </a>
+        <div class="topbar-actions">
+          <span id="bookmark-count" class="count-pill">0 saved</span>
+          <button id="clear-bookmarks" class="text-button" type="button" hidden>Clear all</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">Your study library</p>
+          <h1>Saved in context.</h1>
+          <p>Every bookmark keeps the selected text, its teacher explanation, and the page where you found it.</p>
+        </section>
+
+        <section id="empty-state" class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h2>No saved explanations yet.</h2>
+          <p>Highlight a word or phrase, analyze it with SimpleEx, then choose Save or Bookmark.</p>
+        </section>
+
+        <section id="bookmark-list" class="bookmark-list" aria-live="polite"></section>
+      </main>
+
+      <footer class="footer">
+        <span>SimpleEx 0.3.4</span>
+        <a href="options.html">Settings ↗</a>
+      </footer>
+    </div>
+    <script type="module" src="bookmarks.js"></script>
+  </body>
+</html>
