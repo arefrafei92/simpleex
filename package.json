@@ -1,7 +1,7 @@
 {
   "name": "simpleex-chrome-extension",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.2",
   "type": "module",
   "description": "SimpleEx AI language helper Chrome extension",
   "scripts": {
