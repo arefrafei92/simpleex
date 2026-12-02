@@ -69,11 +69,11 @@ function buildLanguageDropdown() {
 }
 
 function toggleDropdown() {
-  const open = !languageOptions.hidden;
-  languageSelect.classList.toggle("open", open);
-  languageOptions.hidden = !open;
-  languageSelect.setAttribute("aria-expanded", String(open));
-  if (open) {
+  const currentlyHidden = languageOptions.hidden;
+  languageOptions.hidden = !currentlyHidden;
+  languageSelect.classList.toggle("open", currentlyHidden);
+  languageSelect.setAttribute("aria-expanded", String(currentlyHidden));
+  if (currentlyHidden) {
     const selected = languageOptions.querySelector('[aria-selected="true"]');
     if (selected) selected.scrollIntoView({block: "nearest"});
   }
