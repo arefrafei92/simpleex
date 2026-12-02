@@ -90,24 +90,25 @@ function renderBookmark(bookmark) {
   return card;
 }
 
+const FEATURE_ORDER_DEFAULT = ["translation", "meaning", "collocations", "explanation", "grammar"];
+
 function renderAnalysis(analysis, meta) {
   const fragment = document.createDocumentFragment();
+  const order = meta?.featureOrder || FEATURE_ORDER_DEFAULT;
 
-  if (analysis.translation) {
-    const language = meta?.language || "selected language";
-    appendTextSection(fragment, "One-line meaning (" + language + ")", analysis.translation);
-  }
-  if (analysis.meaning) {
-    appendTextSection(fragment, "English definition", analysis.meaning);
-  }
-  if (Array.isArray(analysis.collocations) && analysis.collocations.length) {
-    appendCollocationsSection(fragment, analysis.collocations);
-  }
-  if (analysis.explanation) {
-    appendTextSection(fragment, "Teacher explanation", analysis.explanation);
-  }
-  if (analysis.grammar) {
-    appendGrammarSection(fragment, analysis.grammar);
+  for (const key of order) {
+    if (key === "translation" && analysis.translation) {
+      const language = meta?.language || "selected language";
+      appendTextSection(fragment, "One-line meaning (" + language + ")", analysis.translation);
+    } else if (key === "meaning" && analysis.meaning) {
+      appendTextSection(fragment, "English definition", analysis.meaning);
+    } else if (key === "collocations" && Array.isArray(analysis.collocations) && analysis.collocations.length) {
+      appendCollocationsSection(fragment, analysis.collocations);
+    } else if (key === "explanation" && analysis.explanation) {
+      appendTextSection(fragment, "Teacher explanation", analysis.explanation);
+    } else if (key === "grammar" && analysis.grammar) {
+      appendGrammarSection(fragment, analysis.grammar);
+    }
   }
 
   return fragment;

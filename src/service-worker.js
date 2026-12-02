@@ -285,7 +285,8 @@ async function analyzeSelection(value) {
     meta: {
       provider: settings.provider,
       language: settings.language,
-      truncated: String(value || "").length > MAX_SELECTION_LENGTH
+      truncated: String(value || "").length > MAX_SELECTION_LENGTH,
+      featureOrder: settings.featureOrder
     }
   };
 }
@@ -425,7 +426,8 @@ function normalizeBookmark(value) {
     ? {
       provider: cleanText(value.meta.provider, 30),
       language: cleanText(value.meta.language, 80),
-      truncated: Boolean(value.meta.truncated)
+      truncated: Boolean(value.meta.truncated),
+      featureOrder: Array.isArray(value.meta.featureOrder) ? value.meta.featureOrder : undefined
     }
     : null;
 

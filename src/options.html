@@ -36,8 +36,12 @@
                 <h2>What should SimpleEx explain in?</h2>
               </div>
             </div>
-            <label class="field-label" for="language">Response language</label>
-            <select id="language" class="field-control"></select>
+            <label class="field-label" for="language-select">Response language</label>
+            <div id="language-select" class="custom-select" role="combobox" aria-haspopup="listbox" aria-expanded="false" tabindex="0">
+              <div class="custom-select-value" id="language-value" aria-live="polite"></div>
+              <span class="custom-select-arrow">▾</span>
+              <div id="language-options" class="custom-select-options" role="listbox" hidden></div>
+            </div>
               <p class="field-help">Only the optional one-line meaning uses this language. English definitions, explanations, examples, and grammar notes stay in English.</p>
           </section>
 

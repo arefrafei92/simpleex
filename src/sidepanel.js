@@ -102,36 +102,37 @@ function render() {
   }
 }
 
+const FEATURE_ORDER_DEFAULT = ["translation", "meaning", "collocations", "explanation", "grammar"];
+
 function renderAnalysis(analysis, meta) {
   const fragment = document.createDocumentFragment();
   const copyParts = ["Selected text: " + (currentState?.text || "")];
   let hasContent = false;
+  const order = meta?.featureOrder || FEATURE_ORDER_DEFAULT;
 
-  if (analysis.translation) {
-    const language = meta?.language || "selected language";
-    appendTextSection(fragment, "One-line meaning (" + language + ")", analysis.translation);
-    copyParts.push("One-line meaning: " + analysis.translation);
-    hasContent = true;
-  }
-  if (analysis.meaning) {
-    appendTextSection(fragment, "English definition", analysis.meaning);
-    copyParts.push("English definition: " + analysis.meaning);
-    hasContent = true;
-  }
-  if (Array.isArray(analysis.collocations) && analysis.collocations.length) {
-    appendCollocationsSection(fragment, analysis.collocations);
-    copyParts.push("Collocations:" + String.fromCharCode(10) + analysis.collocations.map((item) => "- " + (item.phrase || "") + ": " + (item.meaning || "") + " — " + (item.example || "")).join(String.fromCharCode(10)));
-    hasContent = true;
-  }
-  if (analysis.explanation) {
-    appendTextSection(fragment, "Teacher explanation", analysis.explanation);
-    copyParts.push("Teacher explanation: " + analysis.explanation);
-    hasContent = true;
-  }
-  if (analysis.grammar) {
-    appendGrammarSection(fragment, analysis.grammar);
-    copyParts.push("Grammar: " + (analysis.grammar.summary || ""));
-    hasContent = true;
+  for (const key of order) {
+    if (key === "translation" && analysis.translation) {
+      const language = meta?.language || "selected language";
+      appendTextSection(fragment, "One-line meaning (" + language + ")", analysis.translation);
+      copyParts.push("One-line meaning: " + analysis.translation);
+      hasContent = true;
+    } else if (key === "meaning" && analysis.meaning) {
+      appendTextSection(fragment, "English definition", analysis.meaning);
+      copyParts.push("English definition: " + analysis.meaning);
+      hasContent = true;
+    } else if (key === "collocations" && Array.isArray(analysis.collocations) && analysis.collocations.length) {
+      appendCollocationsSection(fragment, analysis.collocations);
+      copyParts.push("Collocations:" + String.fromCharCode(10) + analysis.collocations.map((item) => "- " + (item.phrase || "") + ": " + (item.meaning || "") + " — " + (item.example || "")).join(String.fromCharCode(10)));
+      hasContent = true;
+    } else if (key === "explanation" && analysis.explanation) {
+      appendTextSection(fragment, "Teacher explanation", analysis.explanation);
+      copyParts.push("Teacher explanation: " + analysis.explanation);
+      hasContent = true;
+    } else if (key === "grammar" && analysis.grammar) {
+      appendGrammarSection(fragment, analysis.grammar);
+      copyParts.push("Grammar: " + (analysis.grammar.summary || ""));
+      hasContent = true;
+    }
   }
 
   return {fragment, copyText: copyParts.join(String.fromCharCode(10) + String.fromCharCode(10)), hasContent};

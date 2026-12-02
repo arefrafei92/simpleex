@@ -77,8 +77,11 @@ export const DEFAULT_SETTINGS = {
     collocations: true,
     explanation: true,
     grammar: true
-  }
+  },
+  featureOrder: ["translation", "meaning", "collocations", "explanation", "grammar"]
 };
+
+export const FEATURE_ORDER_KEYS = ["translation", "meaning", "collocations", "explanation", "grammar"];
 
 export const MAX_SELECTION_LENGTH = 3000;
 
@@ -116,13 +119,19 @@ export function normalizeSettings(value = {}) {
       ...Object.fromEntries(
         FEATURE_DEFINITIONS.map(({key}) => [key, features[key] !== false])
       )
-    }
+    },
+    featureOrder: Array.isArray(input.featureOrder)
+      ? input.featureOrder.filter((k) => FEATURE_DEFINITIONS.some((f) => f.key === k))
+      : DEFAULT_SETTINGS.featureOrder
   };
 }
 
 export function enabledFeatures(settings) {
   const normalized = normalizeSettings(settings);
-  return FEATURE_DEFINITIONS.filter(({key}) => normalized.features[key]);
+  const orderMap = Object.fromEntries(normalized.featureOrder.map((k, i) => [k, i]));
+  return FEATURE_DEFINITIONS
+    .filter(({key}) => normalized.features[key])
+    .sort((a, b) => (orderMap[a.key] ?? 0) - (orderMap[b.key] ?? 0));
 }
 
 export function applyEnabledFeatures(analysis, features) {
