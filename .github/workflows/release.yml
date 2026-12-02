@@ -59,11 +59,11 @@ jobs:
           git config user.email "github-actions@github.com"
           git add manifest.json package.json
           git diff --cached --quiet || git commit -m "Bump version to ${{ steps.version.outputs.next }}"
-          git tag "v${{ steps.version.outputs.next }}"
+          git tag -f "v${{ steps.version.outputs.next }}"
 
       - name: Push tag and commit to main
         run: |
-          git push origin "v${{ steps.version.outputs.next }}"
+          git push origin -f "v${{ steps.version.outputs.next }}"
           git push origin main || echo "main push skipped — protected branch (tag pushed OK)"
 
       - name: Create GitHub Release
