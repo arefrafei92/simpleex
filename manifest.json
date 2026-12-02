@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SimpleEx — AI Language Helper",
-  "version": "0.5.0",
+  "version": "0.5.2",
   "description": "Learn English from highlighted text with teacher explanations, optional one-line meanings, and bookmarks.",
   "permissions": [
     "activeTab",
