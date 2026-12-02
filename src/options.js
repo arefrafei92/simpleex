@@ -1,9 +1,6 @@
 import {
   FEATURE_DEFINITIONS,
-  FEATURE_ORDER_KEYS,
-  GEMINI_MODEL_OPTIONS,
   LANGUAGE_OPTIONS,
-  OPENROUTER_MODEL_OPTIONS,
   normalizeSettings
 } from "./constants.js";
 
@@ -17,18 +14,14 @@ const openRouterFields = document.querySelector("#openrouter-fields");
 const bedrockFields = document.querySelector("#bedrock-fields");
 const awsCredentialFields = document.querySelector("#aws-credentials-fields");
 const bedrockApiKeyFields = document.querySelector("#bedrock-api-key-fields");
-const geminiCustomModelFields = document.querySelector("#gemini-custom-model-fields");
-const openRouterCustomModelFields = document.querySelector("#openrouter-custom-model-fields");
 
 const fields = {
   openaiApiKey: document.querySelector("#openai-api-key"),
   openaiModel: document.querySelector("#openai-model"),
   geminiApiKey: document.querySelector("#gemini-api-key"),
   geminiModel: document.querySelector("#gemini-model"),
-  geminiCustomModel: document.querySelector("#gemini-custom-model"),
   openrouterApiKey: document.querySelector("#openrouter-api-key"),
   openrouterModel: document.querySelector("#openrouter-model"),
-  openrouterCustomModel: document.querySelector("#openrouter-custom-model"),
   bedrockApiKey: document.querySelector("#bedrock-api-key"),
   bedrockAccessKeyId: document.querySelector("#bedrock-access-key-id"),
   bedrockSecretAccessKey: document.querySelector("#bedrock-secret-access-key"),
@@ -76,9 +69,9 @@ function buildLanguageDropdown() {
 }
 
 function toggleDropdown() {
-  const open = languageOptions.hidden;
+  const open = !languageOptions.hidden;
   languageSelect.classList.toggle("open", open);
-  languageOptions.hidden = open;
+  languageOptions.hidden = !open;
   languageSelect.setAttribute("aria-expanded", String(open));
   if (open) {
     const selected = languageOptions.querySelector('[aria-selected="true"]');
@@ -122,7 +115,7 @@ function renderFeatures(order) {
   orderedDefs.forEach(({key, label, description}) => {
     const wrapper = document.createElement("label");
     wrapper.className = "feature-item";
-    wrapper.draggable = false; // set true only when more than one is checked
+    wrapper.draggable = false;
     wrapper.dataset.featureKey = key;
     wrapper.innerHTML = `
       <div class="feature-drag-handle" aria-label="Drag to reorder">⠿</div>
@@ -134,17 +127,12 @@ function renderFeatures(order) {
     `;
 
     const handle = wrapper.querySelector(".feature-drag-handle");
-    handle.addEventListener("mousedown", (e) => {
-      // Only enable dragging via the handle
-      wrapper.draggable = true;
-      // Reset after the drag completes regardless
-    });
+    handle.addEventListener("mousedown", () => { wrapper.draggable = true; });
 
     wrapper.addEventListener("dragstart", (e) => {
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", key);
       wrapper.classList.add("dragging");
-      // Give other items drag affordance
       featureList.querySelectorAll(".feature-item").forEach((item) => {
         if (item !== wrapper) item.classList.add("drag-target");
       });
@@ -177,16 +165,14 @@ function renderFeatures(order) {
       const dragged = featureList.querySelector(`[data-feature-key="${draggedKey}"]`);
       if (!dragged) return;
 
-      const target = wrapper;
-      const parent = featureList;
-      const allItems = [...parent.querySelectorAll(".feature-item")];
+      const allItems = [...featureList.querySelectorAll(".feature-item")];
       const draggedIndex = allItems.indexOf(dragged);
-      const targetIndex = allItems.indexOf(target);
+      const targetIndex = allItems.indexOf(wrapper);
 
       if (draggedIndex < targetIndex) {
-        target.after(dragged);
+        wrapper.after(dragged);
       } else {
-        target.before(dragged);
+        wrapper.before(dragged);
       }
 
       updateFeatureCount();
@@ -229,9 +215,9 @@ function populateForm(value) {
   fields.openaiApiKey.value = settings.openaiApiKey;
   fields.openaiModel.value = settings.openaiModel;
   fields.geminiApiKey.value = settings.geminiApiKey;
-  setModelSelection(fields.geminiModel, fields.geminiCustomModel, settings.geminiModel, GEMINI_MODEL_OPTIONS);
+  fields.geminiModel.value = settings.geminiModel;
   fields.openrouterApiKey.value = settings.openrouterApiKey;
-  setModelSelection(fields.openrouterModel, fields.openrouterCustomModel, settings.openrouterModel, OPENROUTER_MODEL_OPTIONS);
+  fields.openrouterModel.value = settings.openrouterModel;
   fields.bedrockApiKey.value = settings.bedrockApiKey;
   fields.bedrockAccessKeyId.value = settings.bedrockAccessKeyId;
   fields.bedrockSecretAccessKey.value = settings.bedrockSecretAccessKey;
@@ -241,7 +227,6 @@ function populateForm(value) {
 
   document.querySelector(`input[name="bedrock-auth"][value="${settings.bedrockAuthMode}"]`).checked = true;
 
-  // Re-render features in the stored order
   renderFeatures(settings.featureOrder);
   document.querySelectorAll("[data-feature]").forEach((input) => {
     input.checked = Boolean(settings.features[input.dataset.feature]);
@@ -285,9 +270,6 @@ document.querySelectorAll("input[name=bedrock-auth]").forEach((input) => {
   input.addEventListener("change", updateBedrockAuthFields);
 });
 
-fields.geminiModel.addEventListener("change", updateGeminiModelFields);
-fields.openrouterModel.addEventListener("change", updateOpenRouterModelFields);
-
 function collectForm() {
   const provider = document.querySelector("input[name=provider]:checked")?.value || "openai";
   const displayMode = document.querySelector("input[name=display-mode]:checked")?.value || "sidebar";
@@ -306,9 +288,9 @@ function collectForm() {
     openaiApiKey: fields.openaiApiKey.value,
     openaiModel: fields.openaiModel.value,
     geminiApiKey: fields.geminiApiKey.value,
-    geminiModel: readModelSelection(fields.geminiModel, fields.geminiCustomModel),
+    geminiModel: fields.geminiModel.value,
     openrouterApiKey: fields.openrouterApiKey.value,
-    openrouterModel: readModelSelection(fields.openrouterModel, fields.openrouterCustomModel),
+    openrouterModel: fields.openrouterModel.value,
     bedrockAuthMode,
     bedrockApiKey: fields.bedrockApiKey.value,
     bedrockAccessKeyId: fields.bedrockAccessKeyId.value,
@@ -333,14 +315,12 @@ function validate(settings) {
 
   if (settings.provider === "gemini") {
     if (!settings.geminiApiKey) return "Add a Gemini API key before saving.";
-    if (fields.geminiModel.value === "custom" && !fields.geminiCustomModel.value.trim()) return "Enter a custom Gemini model ID.";
-    if (!settings.geminiModel) return "Choose a Gemini model before saving.";
+    if (!settings.geminiModel) return "Enter a Gemini model ID before saving.";
   }
 
   if (settings.provider === "openrouter") {
     if (!settings.openrouterApiKey) return "Add an OpenRouter API key before saving.";
-    if (fields.openrouterModel.value === "custom" && !fields.openrouterCustomModel.value.trim()) return "Enter a custom OpenRouter model ID.";
-    if (!settings.openrouterModel) return "Choose an OpenRouter model before saving.";
+    if (!settings.openrouterModel) return "Enter an OpenRouter model ID before saving.";
   }
 
   if (settings.provider === "bedrock") {
@@ -358,34 +338,7 @@ function updateProviderFields() {
   geminiFields.hidden = provider !== "gemini";
   openRouterFields.hidden = provider !== "openrouter";
   bedrockFields.hidden = provider !== "bedrock";
-  updateGeminiModelFields();
-  updateOpenRouterModelFields();
   updateBedrockAuthFields();
-}
-
-function populateModelSelect(select, options) {
-  select.replaceChildren(
-    ...options.map(({value, label}) => new Option(label, value)),
-    new Option("Custom model ID…", "custom")
-  );
-}
-
-function setModelSelection(select, customInput, model, options) {
-  const isPreset = options.some((option) => option.value === model);
-  select.value = isPreset ? model : "custom";
-  customInput.value = isPreset ? "" : model;
-}
-
-function readModelSelection(select, customInput) {
-  return select.value === "custom" ? customInput.value : select.value;
-}
-
-function updateGeminiModelFields() {
-  geminiCustomModelFields.hidden = fields.geminiModel.value !== "custom";
-}
-
-function updateOpenRouterModelFields() {
-  openRouterCustomModelFields.hidden = fields.openrouterModel.value !== "custom";
 }
 
 function updateBedrockAuthFields() {

@@ -63,7 +63,7 @@ export const DEFAULT_SETTINGS = {
   geminiApiKey: "",
   geminiModel: "gemini-2.5-flash-lite",
   openrouterApiKey: "",
-  openrouterModel: "openrouter/free",
+  openrouterModel: "openai/gpt-5.6-luna",
   bedrockAuthMode: "aws-credentials",
   bedrockApiKey: "",
   bedrockAccessKeyId: "",
