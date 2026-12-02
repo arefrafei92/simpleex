@@ -133,24 +133,16 @@
               <label class="field-label" for="gemini-api-key">Gemini API key</label>
               <input id="gemini-api-key" class="field-control" type="password" autocomplete="off" placeholder="AIza…">
               <label class="field-label" for="gemini-model">Gemini model</label>
-              <select id="gemini-model" class="field-control"></select>
-              <div id="gemini-custom-model-fields" hidden>
-                <label class="field-label" for="gemini-custom-model">Custom model ID</label>
-                <input id="gemini-custom-model" class="field-control" type="text" spellcheck="false" placeholder="gemini-model-name">
-              </div>
-              <p class="field-help">Create a key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>. The Flash-Lite model is a good fast, low-cost choice.</p>
+              <input id="gemini-model" class="field-control" type="text" spellcheck="false" placeholder="gemini-2.5-flash-lite">
+              <p class="field-help">Enter any Gemini model ID. Create a key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>.</p>
             </div>
 
             <div id="openrouter-fields" class="provider-fields" hidden>
               <label class="field-label" for="openrouter-api-key">OpenRouter API key</label>
               <input id="openrouter-api-key" class="field-control" type="password" autocomplete="off" placeholder="sk-or-v1-…">
               <label class="field-label" for="openrouter-model">OpenRouter model</label>
-              <select id="openrouter-model" class="field-control"></select>
-              <div id="openrouter-custom-model-fields" hidden>
-                <label class="field-label" for="openrouter-custom-model">Custom model ID</label>
-                <input id="openrouter-custom-model" class="field-control" type="text" spellcheck="false" placeholder="provider/model:free">
-              </div>
-              <p class="field-help">“Free Models Router” automatically selects an available free model. Use a custom model ID when you want a specific OpenRouter model.</p>
+              <input id="openrouter-model" class="field-control" type="text" spellcheck="false" placeholder="openai/gpt-5.6-luna">
+              <p class="field-help">Enter any OpenRouter model ID. Get a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">openrouter.ai/keys</a>. Find model IDs on <a href="https://openrouter.ai/models" target="_blank" rel="noreferrer">openrouter.ai/models</a>.</p>
             </div>
 
             <div id="bedrock-fields" class="provider-fields" hidden>
